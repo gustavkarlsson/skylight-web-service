@@ -43,6 +43,20 @@ class SwpcForecastExtractorSpec : DescribeSpec({
 
             expectThat(result.map.keys).hasSize(24)
         }
+        it("Gets decimal values from the current feed format") {
+            val data = SwpcForecastData(validDecimalFormat)
+            val result = subject.extract(data)
+
+            val firstInstant = LocalDateTime.of(2026, 12, 16, 1, 30).toInstant(ZoneOffset.UTC)
+            expectThat(result.map).getValue(firstInstant)
+                .isEqualTo(KpIndex(1.67f))
+
+            val secondColumnInstant = LocalDateTime.of(2026, 12, 17, 1, 30).toInstant(ZoneOffset.UTC)
+            expectThat(result.map).getValue(secondColumnInstant)
+                .isEqualTo(KpIndex(4.00f))
+
+            expectThat(result.map.keys).hasSize(24)
+        }
     }
 })
 
@@ -209,4 +223,32 @@ R3 or greater    1%            1%            1%
 
 Rationale: There exists the possibility for R1-R2 (Minor-Moderate) radio
 blackouts over 20-21 Feb.
+""".trimIndent()
+
+private val validDecimalFormat = """
+:Product: 3-Day Forecast
+:Issued: 2026 Dec 16 1230 UTC
+# Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction Center
+#
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 3 (below NOAA
+Scale levels).
+The greatest expected 3 hr Kp for Dec 16-Dec 18 2026 is 4.00 (below NOAA
+Scale levels).
+
+NOAA Kp index breakdown Dec 16-Dec 18 2026
+
+             Dec 16       Dec 17       Dec 18
+00-03UT       1.67         4.00         2.67
+03-06UT       2.33         3.00         2.67
+06-09UT       2.00         2.00         2.33
+09-12UT       2.00         2.00         2.00
+12-15UT       1.00         1.67         2.00
+15-18UT       1.67         2.00         2.33
+18-21UT       2.33         2.67         2.67
+21-00UT       2.67         3.00         2.33
+
+Rationale: No G1 (Minor) or greater geomagnetic storms are expected
+through 18 Dec.
 """.trimIndent()
