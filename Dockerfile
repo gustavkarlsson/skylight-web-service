@@ -19,4 +19,4 @@ ENV ADMIN_PORT=9090
 RUN mkdir /app
 COPY --from=build /src/build/libs/*-all.jar /app/app.jar
 WORKDIR /app
-ENTRYPOINT ["java","-XX:+UseSerialGC","-jar","app.jar"]
+ENTRYPOINT ["java","-XX:+UseSerialGC","-Xmx96M","-XX:MaxMetaspaceSize=64M","-XX:ReservedCodeCacheSize=32M","-XX:CompressedClassSpaceSize=16M","-XX:MaxDirectMemorySize=32M","-Xss512k","-XX:+ExitOnOutOfMemoryError","-jar","app.jar"]
