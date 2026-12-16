@@ -47,8 +47,6 @@ dependencies {
 
     implementation("ch.qos.logback:logback-classic:1.4.3")
 
-    implementation("com.rollbar:rollbar-java:1.10.0")
-
     // Test
     testImplementation("io.kotest:kotest-runner-junit5:5.5.0")
     testImplementation("io.strikt:strikt-jvm:0.34.1")
