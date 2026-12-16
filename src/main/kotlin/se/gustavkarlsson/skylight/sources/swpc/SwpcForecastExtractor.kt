@@ -12,7 +12,7 @@ import java.util.Locale
 import kotlin.math.absoluteValue
 
 private val KP_LINE_REGEX = Regex("\\d\\d-\\d\\dUT.*")
-private val KP_INDEX_REGEX = Regex(" +?(\\d)")
+private val KP_INDEX_REGEX = Regex(" +?(\\d+(?:\\.\\d+)?)")
 
 object SwpcForecastExtractor : Extractor<SwpcForecastData, KpIndexForecastReport> {
 
